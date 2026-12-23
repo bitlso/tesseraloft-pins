@@ -7,7 +7,7 @@ const sub=(a,b,n=1)=>{const c=s.split(a).length-1; if(c!==n)fail(`expected ${n},
 const between=(a,b,t)=>{const i=s.indexOf(a),j=s.indexOf(b); if(i<0||j<i||s.split(a).length!==2||s.split(b).length!==2)fail('block '+a); s=s.slice(0,i)+t+s.slice(j)};
 const OLD='Printable classroom Valentine cards with 12 friendly puns, eight to a sheet, in color or to color in. Class name list and bag labels too. Letter and A4.';
 const NEW='Printable classroom Valentine cards with 12 friendly puns and a puzzle on every back, in color or to color in. Type your name once. Letter and A4.';
-sub(OLD,NEW,4);
+sub(OLD,NEW,3);
 sub('"offers": {"@type": "Offer", "price": "4.00", "priceCurrency": "USD",','"offers": {"@type": "AggregateOffer", "lowPrice": "0.00", "highPrice": "8.00", "offerCount": 3, "priceCurrency": "USD",');
 sub(G+'jhhxsm',G+'printable-valentines-day-cards',3);
 sub('Two sheets of card stock make 16 Valentines.','Six sheets of card stock make 24 fold-over Valentines.');
