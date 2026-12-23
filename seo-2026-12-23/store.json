@@ -910,10 +910,10 @@
 "pub": true
 },
 "xmnbxb": {
-"slug": "xmnbxb",
-"name": "Wedding Planner Spreadsheet: Budget, Guest List, Checklist",
-"c": 800,
-"pw": false,
+"slug": "wedding-planner-spreadsheet",
+"name": "Wedding Planner Spreadsheet: Seating Chart, Budget, Guest List and Timeline",
+"c": 0,
+"pw": true,
 "pub": true
 },
 "snttxe": {

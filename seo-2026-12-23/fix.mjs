@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const DIR=path.dirname(fileURLToPath(import.meta.url)), stage=process.argv[2], P=JSON.parse(fs.readFileSync(path.join(DIR,'store.json'),'utf8'));
 const bySlug={}; for(const k in P) bySlug[P[k].slug]=k;
 const id=s=>P[s]?s:bySlug[s];
-const PAID={thbcwu:500,wnpvlv:500,lkoox:500,ihrmge:400,cufixk:500,avfape:500,jadcx:400,xwriym:300,lxohhn:600};
+const PAID={thbcwu:500,wnpvlv:500,lkoox:500,ihrmge:400,cufixk:500,avfape:500,jadcx:400,xwriym:300,lxohhn:600,xmnbxb:500};
 const OWN={ewvdqj:'/valentine-math-color-by-number',jhhxsm:'/classroom-valentine-cards-printable',ovtam:'/heart-overlay-video',qhgbaa:'/100th-day-of-school-printables',thbcwu:'/2027-monthly-calendar-printable',wnpvlv:'/2027-digital-planner',vctwfg:'/budget-planner-spreadsheet',lkoox:'/wedding-planner-binder-printable',yyxbwf:'/2027-goal-planner'};
 const usd=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
 const label=k=>P[k].c?usd(P[k].c):PAID[k]?'Free version, paid from '+usd(PAID[k]):'Free';
