@@ -1,10 +1,10 @@
-// tesseraloft.com SEO fixes, 23 Dec 2026. Run from the project root: node <dir>/fix.mjs <1|2>
+// tesseraloft.com SEO fixes, 23 Dec 2026. Run from the project root: node <dir>/fix.mjs <1|2|sync>
 // Every replacement is checked; nothing is written if one check fails.
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const DIR=path.dirname(fileURLToPath(import.meta.url)), stage=process.argv[2], P=JSON.parse(fs.readFileSync(path.join(DIR,'store.json'),'utf8'));
 const bySlug={}; for(const k in P) bySlug[P[k].slug]=k;
 const id=s=>P[s]?s:bySlug[s];
-const PAID={thbcwu:500,wnpvlv:500,lkoox:500,ihrmge:400,cufixk:500,avfape:500,jadcx:400,xwriym:300};
+const PAID={thbcwu:500,wnpvlv:500,lkoox:500,ihrmge:400,cufixk:500,avfape:500,jadcx:400,xwriym:300,lxohhn:600};
 const OWN={ewvdqj:'/valentine-math-color-by-number',jhhxsm:'/classroom-valentine-cards-printable',ovtam:'/heart-overlay-video',qhgbaa:'/100th-day-of-school-printables',thbcwu:'/2027-monthly-calendar-printable',wnpvlv:'/2027-digital-planner',vctwfg:'/budget-planner-spreadsheet',lkoox:'/wedding-planner-binder-printable',yyxbwf:'/2027-goal-planner'};
 const usd=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
 const label=k=>P[k].c?usd(P[k].c):PAID[k]?'Free version, paid from '+usd(PAID[k]):'Free';
@@ -104,6 +104,15 @@ if(n){n.removeAttribute("class");n.style.paddingTop="28px";a.appendChild(n)}s.re
   // old Valentine address, anywhere it is left
   const walk=x=>fs.readdirSync(x,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(x,e.name)):/\.(html|txt)$/.test(e.name)?[path.join(x,e.name)]:[]);
   for(const f of walk('public')){if(f.endsWith('/valentines-math-color-by-number.html'))continue;const s=rd(f);if(s.includes('/valentines-math-color-by-number.html')){wr(f,s.split('/valentines-math-color-by-number.html').join('/valentine-math-color-by-number'));console.log('old Valentine link fixed in '+f)}}
+}
+if(stage==='sync'){ // after a product is renamed, repriced or gets a free version: change store.json and PAID, then run this
+  const one=(f,r,b)=>{const s=rd(f);if((s.match(new RegExp(r.source,'g'))||[]).length!==1)fail(f+': '+r);wr(f,s.replace(r,()=>b))}, j='public/static/shelf-live.js';
+  one(j,/var ALIAS = \{[^}]*\};/,`var ALIAS = { ${Object.keys(P).filter(k=>P[k].slug!==k).map(k=>`${k}: "${P[k].slug}"`).join(', ')} };`);
+  one(j,/var PAID_FROM = \{[^}]*\};/,`var PAID_FROM = { ${Object.keys(PAID).map(k=>`"${P[k].slug}": ${PAID[k]}`).join(', ')} };`);
+  one(j,/var KNOWN = "[^"]*"\.split\(" "\);/,`var KNOWN = "${Object.values(P).map(p=>p.slug).sort().join(' ')}".split(" ");`);
+  one('public/static/site.js',/var PAID_FROM=\{[^}]*\};/,`var PAID_FROM={${Object.keys(PAID).map(k=>`"${P[k].slug}":${PAID[k]}`).join(',')}};`);
+  for(const n of ['planners-and-spreadsheets','video-overlays','vj-loops-and-backgrounds','colouring-and-maths-worksheets','holiday-printables','pixel-fonts','craft-and-pattern-files','teacher-and-classroom-printables','party-games-and-family-printables']){resync(`public/${n}.html`);list(`public/${n}.html`)}
+  for(const f in out) if(out[f]===fs.readFileSync(f,'utf8')) delete out[f];
 }
 function planner(){
   const f='public/2027-digital-planner/index.html', D0='2027 digital planner PDF with linked tabs for GoodNotes and similar apps: 12 months, 53 weeks, habit trackers and notes, in light and dark versions.', D1='2027 digital planner PDF with linked tabs for GoodNotes and similar apps: months, weeks, goals and habit trackers. Free sample, Core $5, Pro $9.', U=G+P.wnpvlv.slug;
