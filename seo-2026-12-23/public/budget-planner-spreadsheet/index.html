@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Budget Spreadsheet for Excel and Google Sheets</title><meta name="description" content="A 2027 budget spreadsheet that looks ahead: see what is safe to spend before payday and the next 14 days. For Excel and Google Sheets."><link rel="canonical" href="https://www.tesseraloft.com/budget-planner-spreadsheet"><meta name="theme-color" content="#14120e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tesseraloft"><meta property="og:title" content="2027 Budget Spreadsheet for Excel and Google Sheets"><meta property="og:description" content="A 2027 budget spreadsheet that looks ahead: see what is safe to spend before payday and the next 14 days. For Excel and Google Sheets."><meta property="og:url" content="https://www.tesseraloft.com/budget-planner-spreadsheet"><meta property="og:image" content="https://www.tesseraloft.com/static/pages/budget-planner-spreadsheet/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/site.css"><style>/* Shared layout of every "free ..." page. Loads after /static/site.css and uses its colors, fonts and buttons.
+   A product sets its own look in look.css: --field, --field-ink (top band), --more, --more-ink (last band). */
+.f-top{background:var(--field);color:var(--field-ink);overflow:hidden}
+.f-top .wrap{padding-top:26px}
+.crumbs{font-size:14px}.crumbs a{color:inherit}
+.f-top-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center;padding:28px 0 56px}
+.f-top h1{font-size:clamp(36px,4.6vw,60px);font-weight:780}
+.f-top .lede{color:inherit;max-width:42ch}
+.f-top .btn,.f-more .btn{background:var(--field-ink);border-color:var(--field-ink);color:var(--field)}
+.f-top .btn:hover{background:var(--field-ink)}.f-more .btn:hover{background:var(--more-ink)}
+.f-more .btn{background:var(--more-ink);border-color:var(--more-ink);color:var(--more)}
+.f-top .btn,.f-more .btn,.f-go .btn{font-size:17px;padding:17px 26px}
+.f-note{font-size:15px;max-width:44ch;margin-top:16px}
+.f-facts b{font-size:19px}
+main .sec{padding:clamp(56px,7vw,92px) 0}
+main .sec h2{font-size:clamp(30px,3.8vw,46px);max-width:20ch}
+main .sec h3{font-size:21px;line-height:1.2}
+main .sec p,main .sec li{font-size:17px;line-height:1.6}
+.f-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.f-steps{margin:28px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+.f-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 16px}
+.f-steps li::before{content:counter(s);grid-row:1/3;width:40px;height:40px;border-radius:10px;background:var(--field);color:var(--field-ink);font:750 20px/40px var(--display);text-align:center}
+.f-steps b{font:700 18px/1.3 var(--display);padding-top:7px}.f-steps span{color:var(--muted)}
+.f-pages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin-top:36px}
+.f-pages figure{margin:0;grid-column:span 2}.f-pages figure:nth-child(-n+2){grid-column:span 3}
+.f-pages img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.f-pages figcaption{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--muted)}.f-pages figcaption b{color:var(--ink)}
+.f-uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:34px}
+.f-uses p{color:var(--muted);margin-top:6px}
+.f-faq{max-width:820px;margin-top:26px;border-top:1px solid var(--line)}
+.f-faq details{border-bottom:1px solid var(--line)}
+.f-faq summary{cursor:pointer;padding:18px 0;font:700 19px/1.3 var(--display)}
+.f-faq p{padding:0 0 20px;color:var(--muted);max-width:66ch}
+.f-more{background:var(--more);color:var(--more-ink)}
+.f-more p{margin-top:16px;max-width:48ch}.f-more .btn{margin-top:28px}
+.f-more img{width:100%;height:auto;border-radius:10px}
+.f-sets{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.f-sets li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:baseline}
+.f-sets b{font:780 44px/1 var(--display);letter-spacing:-.02em}
+.f-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+main .f-end{padding:44px 0 60px}
+.foot-cols{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-start!important;font-size:14px;border-top:1px solid rgba(243,237,225,.12);padding-top:16px}
+.f-pages.tall{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:34px 24px}.f-pages.tall figure:nth-child(n){grid-column:auto}
+@media(max-width:860px){.f-pages.tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
+@media(max-width:860px){.f-top-in,.f-two{grid-template-columns:minmax(0,1fr)}.f-top-in{padding-bottom:40px}.f-uses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-pages figure,.f-pages figure:nth-child(-n+2){grid-column:span 3}.f-pages figure:first-child{grid-column:span 6}}
+@media(max-width:560px){.f-uses{grid-template-columns:minmax(0,1fr)}.f-pages figure:nth-child(n){grid-column:span 6}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--field:#174a7a;--field-ink:#fff;--more:#0f1d33;--more-ink:#eaf2fb}
+.f-top{background:linear-gradient(#123a62,#2f78b8)}
+.f-top .btn,.f-more .btn{background:#ffd24a;border-color:#ffd24a;color:#123a62}.f-top .btn:hover,.f-more .btn:hover{background:#ffd24a}
+.f-steps li::before{background:#ffd24a;color:#123a62}
+.safe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:center}.safe p{grid-column:1/-1;font-size:17px}
+.safe strong{font:780 clamp(50px,6vw,82px)/1 var(--display);color:#ffd24a;letter-spacing:-.03em}.safe span{font-size:16px;max-width:30ch}
+.sky{display:grid;gap:12px;margin:18px 0}
+.wkr{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:176px;border-radius:12px;overflow:hidden;background:linear-gradient(#5aa4de,#bfe0f5)}
+.wkr>svg{position:absolute;inset:0;width:100%;height:100%}
+.dy{position:relative;text-align:center;padding-top:9px;color:#0f3357;font-size:14px;line-height:1.2;border-left:1px solid #ffffff55}.dy:first-of-type{border:0}
+.dy b{display:block}.dy svg{display:block;width:44px;height:44px;margin:3px auto 0}.dy i{position:absolute;left:0;right:0;bottom:9px;font:750 16px/1 var(--display);color:#fff}
+.dy.w3{background:#1d5a9466;color:#fff}.dy.w4{background:#7a1f4acc;color:#fff}
+.fore label{display:block;font-size:17px}.fore input{width:100%;height:32px;accent-color:#ffd24a;margin:6px 0 4px}.fore .ex{font-size:15px}
+/* own numbers */
+.own{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #1f5c9433;color:#152c44;background:#e8f1fa;border-radius:14px;overflow:hidden}
+.in{padding:clamp(20px,3vw,40px)}.res{background:#174a7a;color:#fff;padding:clamp(24px,3vw,44px)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.own label{display:block;font-size:15px;font-weight:600}
+.own .c{width:100%;min-width:0;height:46px;margin-top:5px;padding:0 10px;border:1px solid #c9b25f;border-radius:4px;background:#fff3c9;color:#152c44;font:600 17px/1 var(--body);color-scheme:light}
+.own .c:focus-visible{outline:3px solid #1f5c94}
+main .sec .own h3{font-size:18px;margin:26px 0 10px}
+.bl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:0}.bl .c{margin:0 0 8px}.bl span{font-size:14px;font-weight:600}
+.res p{max-width:40ch}main .sec .res .n{font:780 clamp(52px,6.4vw,86px)/1.05 var(--display);color:#ffd24a;letter-spacing:-.03em}
+.four{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:26px}
+.four div{background:#ffffff1c;border-radius:6px;text-align:center;padding:7px 0 8px;font-size:12.5px;line-height:1.25;min-width:0}.four svg{display:block;width:30px;height:30px;margin:2px auto}
+.four .w4{background:#8a2350}.four .w3{background:#0d3055}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:14px}.key span{display:flex;align-items:center;gap:5px}.key svg{width:24px;height:24px}
+.shot,.f-pages img{border-radius:8px}.shot{width:100%;height:auto;border:1px solid var(--line)}
+@media(max-width:860px){.own{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.wkr{height:150px}.dy{font-size:12px}.dy svg{width:34px;height:34px}.dy i{font-size:13.5px}.safe{grid-template-columns:minmax(0,1fr)}.four div{font-size:11.5px}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b44c8254-2ace-4451-bded-f3ea44d8c6a8"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.tesseraloft.com/budget-planner-spreadsheet#page", "url": "https://www.tesseraloft.com/budget-planner-spreadsheet", "name": "2027 Budget Spreadsheet for Excel and Google Sheets", "description": "A 2027 budget spreadsheet that looks ahead: see what is safe to spend before payday and the next 14 days. For Excel and Google Sheets.", "isPartOf": {"@id": "https://www.tesseraloft.com/#site"}, "publisher": {"@id": "https://www.tesseraloft.com/#org"}, "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tesseraloft", "item": "https://www.tesseraloft.com/"}, {"@type": "ListItem", "position": 2, "name": "Planners and spreadsheets", "item": "https://www.tesseraloft.com/planners-and-spreadsheets.html"}, {"@type": "ListItem", "position": 3, "name": "2027 budget spreadsheet", "item": "https://www.tesseraloft.com/budget-planner-spreadsheet"}]}, {"@type": "Product", "@id": "https://www.tesseraloft.com/budget-planner-spreadsheet#product", "name": "2027 budget spreadsheet", "description": "A 2027 budget spreadsheet that looks ahead: see what is safe to spend before payday and the next 14 days. For Excel and Google Sheets.", "image": ["https://www.tesseraloft.com/static/pages/budget-planner-spreadsheet/share.jpg"], "url": "https://www.tesseraloft.com/budget-planner-spreadsheet", "brand": {"@type": "Brand", "name": "Tesseraloft"}, "offers": {"@type": "AggregateOffer", "lowPrice": "4.00", "highPrice": "7.00", "offerCount": 2, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://tesseraloft.gumroad.com/l/2027-budget-spreadsheet"}}, {"@type": "FAQPage", "@id": "https://www.tesseraloft.com/budget-planner-spreadsheet#faq", "mainEntity": [{"@type": "Question", "name": "Does it connect to my bank?", "acceptedAnswer": {"@type": "Answer", "text": "No. You type your own numbers, and there are no macros."}}, {"@type": "Question", "name": "Which programs work?", "acceptedAnswer": {"@type": "Answer", "text": "Excel, Google Sheets and LibreOffice."}}, {"@type": "Question", "name": "Can I start in the middle of the year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type today’s balance and your next pay date, and the forecast runs to the end of 2027."}}, {"@type": "Question", "name": "Which currencies work?", "acceptedAnswer": {"@type": "Answer", "text": "Any. You type the sign once and it shows everywhere."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is arithmetic with the numbers you type."}}, {"@type": "Question", "name": "What if it is not what I needed?", "acceptedAnswer": {"@type": "Answer", "text": "Write to hello@tesseraloft.com within 30 days of buying and you get your money back."}}]}]}</script></head><body><!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/" aria-label="Tesseraloft home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="12" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="2" y="22.5" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="12.5" y="22.5" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="12.5" y="12" width="8.5" height="8.5" rx="1.6" fill="currentColor" opacity=".35"/><rect x="21" y="1.5" width="9.5" height="9.5" rx="1.8" fill="var(--accent)"/></svg><span>tesseraloft</span></a><nav class="nav" aria-label="Main"><a href="/#all-collections">Collections</a><a href="/#about">About</a><a href="/#contact">Contact</a><a class="btn btn-sm" href="https://tesseraloft.gumroad.com" rel="noopener">Store</a></nav></div></header>
+<main id="main">
+<section class="f-top"><div class="wrap"><p class="crumbs"><a href="/">Tesseraloft</a> / <a href="/planners-and-spreadsheets.html">Planners and spreadsheets</a> / 2027 budget spreadsheet</p><div class="f-top-in"><div><h1>2027 budget spreadsheet</h1><p class="lede">Type each paycheck and bill once and they repeat all year. Then you log only everyday spending, and see what is safe to spend before payday.</p><p class="cta"><a class="btn" data-store href="https://tesseraloft.gumroad.com/l/2027-budget-spreadsheet" rel="noopener">Get the spreadsheet</a></p><p class="f-note">Core is $4 and Pro is $7. You pay once and download the files from Gumroad.</p></div><div class="fore"><div class="safe"><p>Safe to spend before payday</p><strong id="safe"></strong><span id="per"></span></div><div class="sky" id="sky"></div><label for="bal">Move the bank balance: <b id="balv"></b></label><input id="bal" type="range" min="504" max="3204" step="10" value="1594"><p class="ex">An example family. The dashed line is the lowest balance they feel calm with.</p></div>
+</div></div></section>
+<section class="facts f-facts"><div class="wrap facts-in"><div><b>Looks ahead</b><span>the next 14 days and the year</span></div><div><b>Excel and Google Sheets</b><span>LibreOffice works too</span></div><div><b>No bank connection</b><span>you type your own numbers</span></div><div><b>No macros</b><span>just sheets and formulas</span></div></div></section>
+<section class="sec" id="own"><div class="wrap">
+<h2>What is safe for you to spend?</h2>
+<p class="sub">Change the yellow boxes to your own numbers. The spreadsheet does this for every day of 2027. Nothing you type here is sent anywhere.</p>
+<div class="own" id="ownbox"><div class="in"><div class="f2"><label>In the bank today<input class="c" id="ob" type="number" inputmode="decimal" value="900"></label><label>Lowest balance I feel calm with<input class="c" id="oc" type="number" inputmode="decimal" min="0" value="300"></label><label>Next payday<input class="c" id="od" type="date"></label><label>Paycheck<input class="c" id="op" type="number" inputmode="decimal" min="0" value="1050"></label><label>I am paid<select class="c" id="of"><option value="7">every week</option><option value="14" selected>every 2 weeks</option><option value="0">every month</option></select></label><label>Everyday spending a week<input class="c" id="oe" type="number" inputmode="decimal" min="0" value="210"></label></div>
+<h3>Monthly bills</h3><div class="bl" id="bl"><span>Bill</span><span>Amount</span><span>Day of month</span></div></div>
+<div class="res"><p id="ol"></p><p class="n" id="on" aria-live="polite"></p><p id="ot"></p><div class="four" id="four"></div><div class="key" id="key"></div></div></div>
+</div></section>
+
+<section class="sec sec-alt" id="inside"><div class="wrap"><h2>The sheets inside</h2><p class="sub">Eight of the nine sheets in Core, filled in with a made-up family.</p><div class="f-pages"><figure><img src="/static/pages/budget-planner-spreadsheet/forecast.webp" width="1200" height="840" alt="Forecast sheet: 320 dollars safe to spend, fourteen days with sun, clouds and rain, and a chart of the year" loading="lazy"><figcaption><b>Forecast.</b> Safe to spend, the next 14 days and the whole year ahead.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/calendar.webp" width="1200" height="840" alt="Bill calendar sheet for March 2027" loading="lazy"><figcaption><b>Bill calendar.</b> Every bill and payday on its day, for any month.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/bills.webp" width="1121" height="785" alt="Bills and pay sheet with a list of paychecks and bills" loading="lazy"><figcaption><b>Bills and pay.</b> Type each one once. It repeats by itself.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/log.webp" width="1200" height="840" alt="Spending log sheet" loading="lazy"><figcaption><b>Spending log.</b> Only the everyday spending goes here.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/budget.webp" width="1200" height="672" alt="Monthly budget sheet" loading="lazy"><figcaption><b>Monthly budget.</b> What a usual month looks like.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/checkup.webp" width="1200" height="840" alt="Check-up sheet comparing plan and real spending" loading="lazy"><figcaption><b>Check-up.</b> Plan against real, by month or by paycheck.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/year.webp" width="1200" height="840" alt="Year sheet with a colored square for each day of 2027" loading="lazy"><figcaption><b>The whole year.</b> All 365 days, colored like the weather.</figcaption></figure><figure><img src="/static/pages/budget-planner-spreadsheet/goals.webp" width="1200" height="552" alt="Savings goals sheet" loading="lazy"><figcaption><b>Savings goals.</b> See the month each one is full.</figcaption></figure></div></div></section>
+
+<section class="sec sec-alt" id="print"><div class="wrap f-two"><div><h2>How to start</h2><ol class="f-steps"><li><b>Unzip the download</b><span>Open the picture guide first.</span></li><li><b>Look at the filled example</b><span>It shows every sheet with numbers in it.</span></li><li><b>Open the empty file</b><span>Type your pay and bills. You fill in the yellow cells, and the rest works itself out.</span></li></ol><p class="cta f-go"><a class="btn" data-store href="https://tesseraloft.gumroad.com/l/2027-budget-spreadsheet" rel="noopener">Get the spreadsheet</a></p></div><div><img class="shot" src="/static/pages/budget-planner-spreadsheet/start.webp" width="1200" height="840" loading="lazy" alt="Start sheet with yellow cells for your settings and six numbered steps"></div></div></section>
+
+<section class="sec" id="questions"><div class="wrap"><h2>Questions</h2><div class="f-faq"><details open><summary>Does it connect to my bank?</summary><p>No. You type your own numbers, and there are no macros.</p></details><details><summary>Which programs work?</summary><p>Excel, Google Sheets and LibreOffice.</p></details><details><summary>Can I start in the middle of the year?</summary><p>Yes. Type today’s balance and your next pay date, and the forecast runs to the end of 2027.</p></details><details><summary>Which currencies work?</summary><p>Any. You type the sign once and it shows everywhere.</p></details><details><summary>Is this financial advice?</summary><p>No. It is arithmetic with the numbers you type.</p></details><details><summary>What if it is not what I needed?</summary><p>Write to hello@tesseraloft.com within 30 days of buying and you get your money back.</p></details></div></div></section>
+<section class="sec f-more"><div class="wrap f-two"><div><h2>Core or Pro?</h2><p>Both cover all of 2027 and come with an empty file, a filled example and a picture guide.</p><ul class="f-sets"><li><b>9</b><span>sheets in Core for $4: forecast, bills and pay, spending log, monthly budget, bill calendar, all 365 days and savings goals.</span></li><li><b>12</b><span>sheets in Pro for $7: adds “Can I afford it?”, debts, net worth, spending by person and a night look.</span></li></ul><a class="btn" data-store href="https://tesseraloft.gumroad.com/l/2027-budget-spreadsheet" rel="noopener">Get the spreadsheet</a></div><img src="/static/pages/budget-planner-spreadsheet/afford-night.webp" width="1300" height="979" alt="The Can I afford it sheet in the dark night look, checking a laptop for 850 dollars" loading="lazy"></div></section>
+<section class="sec f-end"><div class="wrap"><h3>More from Tesseraloft</h3><div class="f-links"><a class="btn btn-ghost-dark" href="/2027-goal-planner">2027 goal planner</a><a class="btn btn-ghost-dark" href="https://tesseraloft.gumroad.com/l/2027-digital-planner-goodnotes">2027 digital planner</a><a class="btn btn-ghost-dark" href="/2027-monthly-calendar-printable">2027 printable calendar</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><a class="brand brand-foot" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="12" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="2" y="22.5" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="12.5" y="22.5" width="8.5" height="8.5" rx="1.6" fill="currentColor"/><rect x="12.5" y="12" width="8.5" height="8.5" rx="1.6" fill="currentColor" opacity=".35"/><rect x="21" y="1.5" width="9.5" height="9.5" rx="1.8" fill="var(--accent)"/></svg><span>tesseraloft</span></a><nav aria-label="Footer"><a href="https://tesseraloft.gumroad.com" rel="noopener">Store</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@tesseraloft.com">hello@tesseraloft.com</a></nav><nav class="foot-cols" aria-label="All collections"><a href="/video-overlays.html">4K video overlays for editors</a><a href="/vj-loops-and-backgrounds.html">VJ loops and seamless video backgrounds</a><a href="/planners-and-spreadsheets.html">Planners, paper packs and spreadsheets</a><a href="/colouring-and-maths-worksheets.html">Coloring pages and math color by number</a><a href="/holiday-printables.html">Printables for the holidays</a><a href="/pixel-fonts.html">Pixel fonts with Latin and Cyrillic</a><a href="/craft-and-pattern-files.html">Craft files, patterns and printable art</a><a href="/teacher-and-classroom-printables.html">Teacher and classroom printables</a><a href="/party-games-and-family-printables.html">Party games and family printables</a><a href="/2027-printable-calendar.html">Free 2027 printable calendar</a><a href="/valentine-math-color-by-number">Valentine's math color by number</a></nav><p class="small">© 2026 Tesseraloft. No cookies and no ads. We only count visits.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),D='Sun Mon Tue Wed Thu Fri Sat'.split(' '),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),f=v=>Math.round(v).toLocaleString('en-US'),mo=v=>(Math.round(v)<0?'-$':'$')+f(Math.abs(v));
+const code=(b,c)=>b<0?4:b<c?3:b<2*c?2:1,CL='<path d="M20 70a17 17 0 0 1 3-33 24 24 0 0 1 45-6 20 20 0 0 1 12 39z"/>';
+const ic=c=>{let s='<svg viewBox="0 0 100 100" aria-hidden="true">';
+ if(c===1){s+='<g stroke="#f08a1d" stroke-width="7" stroke-linecap="round">';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<path d="M${50+34*Math.cos(a)} ${50+34*Math.sin(a)}L${50+43*Math.cos(a)} ${50+43*Math.sin(a)}"/>`}s+='</g><circle cx="50" cy="50" r="25" fill="#ffd24a"/>'}
+ if(c===2)s+=`<g fill="#9fb6ca" transform="translate(6 12)">${CL}</g><g fill="#fff" transform="translate(-2 6)">${CL}</g>`;
+ if(c===3)s+=`<g stroke="#bfe0f7" stroke-width="5" stroke-linecap="round"><path d="M30 68l-5 15M48 68l-5 15M66 68l-5 15"/></g><g fill="#dce9f4" transform="translate(0 -6)">${CL}</g>`;
+ if(c===4)s+=`<g fill="#3d0c26" transform="translate(0 -8)">${CL}</g><path d="M54 50L36 74h12l-7 22 25-30H53l9-16z" fill="#ffd24a"/>`;return s+'</svg>'};
+const per=(v,n)=>v<0?'You are this much under your calm line once the bills are paid.':`That is ${mo(Math.floor(v/n))} a day for ${n} day${n===1?'':'s'}, with every bill before payday paid.`;
+// top: the example family of the spreadsheet, March 9 to 22, 2027, with a calm line of 750 and 524 of bills before payday
+const E=[1594,1340,1284,1149,1109,1070,975,935,811,713,1847,2367,2327,2218];
+function sky(){const add=+$('bal').value-1594,v=1594+add-524-750;$('balv').textContent=mo(+$('bal').value);$('safe').textContent=mo(v);$('per').textContent=per(v-.49,10);$('sky').innerHTML='';
+ [0,7].forEach(o=>{const r=document.createElement('div');r.className='wkr';const y=b=>74-Math.max(-.12,Math.min(1,b/4000))*52,p=[];for(let i=-1;i<8;i++)p.push([(i+.5)/7*700,y(E[Math.min(13,Math.max(0,o+i))]+add)*1.76+14]);
+  const c=p.map((q,i)=>{if(!i)return`M${q[0]} ${q[1]}`;const a=p[i-1],m=(a[0]+q[0])/2;return`C${m} ${a[1]} ${m} ${q[1]} ${q[0]} ${q[1]}`}).join('')+'V200H-60Z',l=y(750)*1.76+14;
+  r.innerHTML=`<svg viewBox="0 0 700 176" preserveAspectRatio="none" aria-hidden="true"><path d="${c}" fill="#174a7a"/><path d="M0 ${l}H700" stroke="#ffd24a" stroke-width="2" stroke-dasharray="8 6"/></svg>`;
+  for(let i=0;i<7;i++){const b=E[o+i]+add,z=code(b,750),d=document.createElement('div');d.className='dy w'+z;d.innerHTML=`<b>${o+i?D[(2+i)%7]:'Today'}</b>Mar ${9+o+i}${ic(z)}<i>${f(b)}</i>`;r.append(d)}$('sky').append(r)})}
+$('bal').oninput=sky;sky();
+// own numbers
+const DAY=864e5,n0=new Date(),T=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate())/DAY,U=n=>new Date(n*DAY),iso=n=>U(n).toISOString().slice(0,10),sd=n=>M[U(n).getUTCMonth()]+' '+U(n).getUTCDate(),num=e=>parseFloat(e.value)||0;
+const eom=n=>new Date(Date.UTC(U(n).getUTCFullYear(),U(n).getUTCMonth()+1,0)).getUTCDate();
+[['Rent',980,1],['Car payment',240,12],['Electric',85,18],['Phone',55,22],['Internet',60,27]].forEach(([a,b,c])=>[[a,'text','Bill name'],[b,'number','Amount'],[c,'number','Day of month']].forEach(([v,t,l])=>{const e=document.createElement('input');e.className='c';e.type=t;e.value=v;e.setAttribute('aria-label',l);if(t==='number'){e.inputMode='decimal';e.min=0}else e.maxLength=24;$('bl').append(e)}));
+$('od').value=iso(T+9);$('od').min=iso(T+1);
+function own(){const B=[...$('bl').querySelectorAll('input')],bills=[];for(let i=0;i<B.length;i+=3)bills.push([Math.abs(num(B[i+1])),Math.round(num(B[i+2]))]);
+ const c=Math.max(0,num($('oc'))),day=Math.max(0,num($('oe')))/7,pay=Math.max(0,num($('op'))),ev=+$('of').value,a=$('od').value.split('-'),pd=a.length===3?Date.UTC(a[0],a[1]-1,a[2])/DAY:0;
+ const due=n=>bills.reduce((s,[v,d])=>s+(d>0&&U(n).getUTCDate()===Math.min(d,eom(n))?v:0),0),isPay=n=>pd&&n>=pd&&(ev?(n-pd)%ev===0:U(n).getUTCDate()===Math.min(U(pd).getUTCDate(),eom(n)));
+ let b=num($('ob')),h='',low=[b,T];for(let i=0;i<28;i++){const n=T+i;if(i)b+=(isPay(n)?pay:0)-due(n)-day;if(b<low[0])low=[b,n];const z=code(b,c);h+=`<div class="w${z}">${i?sd(n):'Today'}${ic(z)}${f(b)}</div>`}$('four').innerHTML=h;
+ if(pd<=T){$('ol').textContent='Safe to spend before payday';$('on').textContent='$0';$('ot').textContent='Choose a payday after today.';return}
+ let v=num($('ob'))-c;for(let n=T+1;n<pd;n++)v-=due(n);$('ol').textContent=`Safe to spend before payday, ${D[U(pd).getUTCDay()]}, ${sd(pd)}`;$('on').textContent=mo(v);$('ot').textContent=per(v,pd-T)+` The lowest of the next 28 days is ${mo(low[0])}, on ${low[1]===T?'today':sd(low[1])}.`}
+$('key').innerHTML=[[1,'more than twice your calm line'],[2,'getting closer'],[3,'below it'],[4,'below zero']].map(([z,t])=>`<span>${ic(z)}${t}</span>`).join('');
+$('ownbox').oninput=own;own();
+}</script>
+<!--/email_off--></body></html>
